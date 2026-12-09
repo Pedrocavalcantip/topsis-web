@@ -5,7 +5,7 @@ import type { TopsisInput, Preference } from "./api.ts";
 // These versioned fixtures have a simple unquoted CSV format. This is a server-only
 // data reader, not a user-facing CSV importer and not a source of calculated scores.
 async function readFixture(relative: string) {
-  const text = await readFile(join(process.cwd(), "..", "data", relative), "utf8");
+  const text = await readFile(join(process.cwd(), "..", "backend", "data", relative), "utf8");
   const [header, ...lines] = text.trim().split(/\r?\n/).map((line) => line.split(","));
   return lines.map((values) => Object.fromEntries(header.map((name, index) => [name, values[index]])));
 }

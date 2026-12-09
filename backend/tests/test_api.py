@@ -18,7 +18,11 @@ def test_health(client):
     "example_id, filename, count",
     [("ufpe", "ufpe_matrix.csv", 15), ("p1-p6-p8", "ufpe_p1_p6_p8.csv", 3)],
 )
-def test_examples_match_original_fixtures_and_are_ready_for_calculation(client, example_id, filename, count):
+def test_examples_match_original_fixtures_and_are_ready_for_calculation(
+    client, example_id, filename, count, monkeypatch, tmp_path,
+):
+    # Serverless execution must not depend on the process working directory.
+    monkeypatch.chdir(tmp_path)
     response = client.get(f"/exemplos/{example_id}")
     assert response.status_code == 200
     payload = response.json()

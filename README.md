@@ -66,7 +66,7 @@ O estudo aplica TOPSIS à priorização da elaboração de projetos de infraestr
 
 A tolerância é um **parâmetro de validação da aplicação** para comparação com os coeficientes publicados com cinco casas decimais. Ela não altera as fórmulas, as entradas ou os resultados calculados.
 
-As fontes versionadas são [matriz UFPE](data/original/ufpe_matrix.csv), [critérios e pesos](data/original/ufpe_criteria.csv) e [ranking publicado](data/expected/ufpe_ranking.csv). Os resultados publicados são oráculos de teste e dados de comparação; nunca substituem o cálculo do motor. A comparação científica na interface é habilitada somente para o cenário original inalterado.
+As fontes versionadas são [matriz UFPE](backend/data/original/ufpe_matrix.csv), [critérios e pesos](backend/data/original/ufpe_criteria.csv) e [ranking publicado](backend/data/expected/ufpe_ranking.csv). Os resultados publicados são oráculos de teste e dados de comparação; nunca substituem o cálculo do motor. A comparação científica na interface é habilitada somente para o cenário original inalterado.
 
 **Reprodução e extensões:** a reprodução cobre o estudo completo com direções e pesos originais. Pesos ROC, configuração de decisões próprias, visualizações, exportações e simulações com sementes são recursos desenvolvidos pela equipe. As simulações da aplicação não constituem reprodução exata da Tabela 12 do artigo.
 
@@ -121,10 +121,11 @@ A decisão editável, as etapas confirmadas e o último resultado válido são a
 │   ├── decision_csv.py      # Importação e validação CSV
 │   ├── report.py            # Geração de PDF
 │   ├── tests/
+│   ├── data/
+│   │   ├── original/        # Entradas científicas (fonte única)
+│   │   └── expected/        # Resultados publicados para comparação
+│   ├── vercel.json         # Inclusão explícita dos CSVs na função Python
 │   └── requirements.txt
-├── data/
-│   ├── original/            # Entradas científicas
-│   └── expected/            # Resultados publicados para comparação
 └── docs/
     └── images/              # Cinco capturas utilizadas neste README
 ```
@@ -146,7 +147,7 @@ git clone https://github.com/Pedrocavalcantip/topsis-web.git
 cd topsis-web
 ```
 
-Os passos seguintes partem da raiz que contém `frontend/`, `backend/` e `data/`. Mantenha `data/` junto ao backend: os exemplos carregam as fixtures desse diretório.
+Os passos seguintes partem da raiz que contém `frontend/` e `backend/`. Mantenha os CSVs somente em `backend/data/`: a API resolve os caminhos a partir de `examples.py`, independentemente do diretório de execução. O frontend lê essa mesma fonte em `../backend/data/`, sem copiar os arquivos.
 
 ### 2. Preparar e iniciar o backend
 
@@ -290,11 +291,11 @@ Direções, respectivamente: **maximizar, maximizar e minimizar**. O risco à se
 | 2 | P1 | 0,565544 |
 | 3 | P6 | 0,359644 |
 
-A [fixture didática](data/original/ufpe_p1_p6_p8.csv) constitui um **novo problema de decisão 3 × 3**, distinto do estudo completo 15 × 8. Sua normalização é recalculada com as três alternativas e os três critérios; os coeficientes do estudo completo não são reutilizados.
+A [fixture didática](backend/data/original/ufpe_p1_p6_p8.csv) constitui um **novo problema de decisão 3 × 3**, distinto do estudo completo 15 × 8. Sua normalização é recalculada com as três alternativas e os três critérios; os coeficientes do estudo completo não são reutilizados.
 
 ## Validação e qualidade
 
-Regressão executada em **08/12/2026**:
+Regressão executada em **09/12/2026**, após mover a fonte única dos CSVs para `backend/data/`:
 
 | Verificação | Resultado |
 | --- | --- |
@@ -305,7 +306,7 @@ Regressão executada em **08/12/2026**:
 | TypeScript | Aprovado |
 | Build de produção com Webpack | Aprovado |
 
-O total representa quantidade de testes, **não percentual de cobertura de código**. O backend emitiu dois avisos de descontinuação de dependências (OpenTelemetry e integração TestClient/httpx); nenhum teste falhou. O build padrão com Turbopack teve a limitação de ambiente descrita na instalação.
+O total representa quantidade de testes, **não percentual de cobertura de código**. O backend emitiu dois avisos de descontinuação de dependências (OpenTelemetry e integração TestClient/httpx); nenhum teste falhou. Nesta regressão foi usado Webpack; o TestClient e o build precisaram executar fora do sandbox local. A limitação histórica com Turbopack está descrita na instalação.
 
 As verificações incluem reprodução UFPE 15 × 8; exemplo didático 3 × 3 com expressões analíticas independentes; fornecedores 3 × 3; Atlas/Boreal/Cais; PDF de notebooks 5 × 5; estabilidade numérica em escalas extremas; pesos zero e subnormais; empates e ideais coincidentes; sensibilidade e simulações determinísticas; importação CSV, exportações CSV/PDF e persistência local.
 
@@ -356,9 +357,13 @@ As demais referências seguem a fundamentação disponível na página **Metodol
 
 ## Deploy
 
-Publicação pendente. O endereço definitivo da aplicação será incluído nesta seção após o deploy.
+Backend publicado em [topsis-backend.vercel.app](https://topsis-backend.vercel.app), com **Root Directory = `backend`** e framework FastAPI. A publicação do frontend e a validação integrada continuam pendentes.
 
-<!-- Após o deploy, adicionar aqui o link público confirmado da aplicação. -->
+Os CSVs ficam dentro do Root Directory, em `backend/data/`. O arquivo [backend/vercel.json](backend/vercel.json) declara `includeFiles: "data/**/*.csv"` para a função `main.py`, incluindo entradas e resultados publicados no pacote de execução. A resolução em [examples.py](backend/examples.py) usa `Path(__file__).resolve().parent`; não depende de `/var/data`, do diretório atual ou de arquivos externos à raiz do backend. Esse empacotamento segue a [configuração de funções da Vercel](https://vercel.com/docs/project-configuration/vercel-json#functions).
+
+Para o frontend, configure **Root Directory = `frontend`**, habilite a inclusão de arquivos externos ao Root Directory (para ler `backend/data/`) e defina `API_BASE_URL=https://topsis-backend.vercel.app`. Use `npm run build -- --webpack` como Build Command.
+
+Após publicar esta correção, valide `/health`, `/docs`, [/exemplos/ufpe](https://topsis-backend.vercel.app/exemplos/ufpe) e [/exemplos/p1-p6-p8](https://topsis-backend.vercel.app/exemplos/p1-p6-p8), além do cálculo via `POST /topsis`. A regressão local não confirma o pacote remoto; é necessário um novo deploy para que a correção entre em produção.
 
 ## Autores
 

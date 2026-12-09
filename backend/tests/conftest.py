@@ -8,7 +8,7 @@ from examples import load_example
 from main import app
 from topsis import calculate_topsis
 
-DATA_DIRECTORY = Path(__file__).resolve().parents[2] / "data"
+DATA_DIRECTORY = Path(__file__).resolve().parents[1] / "data"
 with (DATA_DIRECTORY / "expected" / "ufpe_ranking.csv").open(encoding="utf-8", newline="") as handle:
     PUBLISHED_RANKING = list(csv.DictReader(handle))
 

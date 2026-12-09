@@ -3,7 +3,7 @@ from pathlib import Path
 
 from models import TopsisRequest
 
-DATA_DIRECTORY = Path(__file__).resolve().parent.parent / "data" / "original"
+DATA_DIRECTORY = Path(__file__).resolve().parent / "data" / "original"
 EXAMPLE_FILES = {
     "ufpe": "ufpe_matrix.csv",
     "p1-p6-p8": "ufpe_p1_p6_p8.csv",
