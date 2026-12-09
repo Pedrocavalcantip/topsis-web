@@ -1,6 +1,7 @@
 <div align="center">
   <h1>Topsis</h1>
   <p>Sistema de Apoio à Decisão Multicritério</p>
+  <p><strong><a href="https://topsis-web-one.vercel.app">Acessar o Topsis →</a></strong></p>
   <p>
     <img src="https://img.shields.io/badge/Next.js-16.5-171717?style=flat" alt="Next.js 16.5" />
     <img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat" alt="TypeScript 6.0" />
@@ -357,13 +358,20 @@ As demais referências seguem a fundamentação disponível na página **Metodol
 
 ## Deploy
 
-Backend publicado em [topsis-backend.vercel.app](https://topsis-backend.vercel.app), com **Root Directory = `backend`** e framework FastAPI. A publicação do frontend e a validação integrada continuam pendentes.
+| Serviço | Endereço público |
+| --- | --- |
+| Frontend | [topsis-web-one.vercel.app](https://topsis-web-one.vercel.app) |
+| Backend | [topsis-backend.vercel.app](https://topsis-backend.vercel.app) |
+
+Backend publicado com **Root Directory = `backend`** e framework FastAPI.
 
 Os CSVs ficam dentro do Root Directory, em `backend/data/`. O arquivo [backend/vercel.json](backend/vercel.json) declara `includeFiles: "data/**/*.csv"` para a função `main.py`, incluindo entradas e resultados publicados no pacote de execução. A resolução em [examples.py](backend/examples.py) usa `Path(__file__).resolve().parent`; não depende de `/var/data`, do diretório atual ou de arquivos externos à raiz do backend. Esse empacotamento segue a [configuração de funções da Vercel](https://vercel.com/docs/project-configuration/vercel-json#functions).
 
 Para o frontend, configure **Root Directory = `frontend`**, habilite a inclusão de arquivos externos ao Root Directory (para ler `backend/data/`) e defina `API_BASE_URL=https://topsis-backend.vercel.app`. Use `npm run build -- --webpack` como Build Command.
 
-Após publicar esta correção, valide `/health`, `/docs`, [/exemplos/ufpe](https://topsis-backend.vercel.app/exemplos/ufpe) e [/exemplos/p1-p6-p8](https://topsis-backend.vercel.app/exemplos/p1-p6-p8), além do cálculo via `POST /topsis`. A regressão local não confirma o pacote remoto; é necessário um novo deploy para que a correção entre em produção.
+Backend validado em **09/12/2026**: [/health](https://topsis-backend.vercel.app/health), [/docs](https://topsis-backend.vercel.app/docs), [/exemplos/ufpe](https://topsis-backend.vercel.app/exemplos/ufpe) e [/exemplos/p1-p6-p8](https://topsis-backend.vercel.app/exemplos/p1-p6-p8) responderam HTTP 200. O cálculo via `POST /topsis` também respondeu HTTP 200 e confirmou o ranking didático P8 → P1 → P6.
+
+Frontend confirmado no navegador em **09/12/2026**. A página inicial e o proxy nas rotas `/api/health`, `/api/exemplos/ufpe` e `/api/exemplos/p1-p6-p8` responderam HTTP 200. O cálculo integrado via `POST /api/topsis` também respondeu HTTP 200 e confirmou o mesmo ranking e coeficientes do backend.
 
 ## Autores
 

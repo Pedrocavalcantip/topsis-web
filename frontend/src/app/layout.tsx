@@ -11,11 +11,12 @@ export const metadata: Metadata = {
     'Plataforma de apoio à decisão baseada no método TOPSIS. Defina critérios, compare alternativas e obtenha um ranking com cálculo transparente.',
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', type: 'image/x-icon', sizes: '16x16 32x32 48x48' },
+      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/analyze-svgrepo-com.svg', type: 'image/svg+xml', sizes: 'any' },
     ],
-    apple: '/apple-icon.png',
+    apple: { url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' },
   },
 }
 
