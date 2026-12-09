@@ -1,0 +1,9 @@
+id,name,unit,direction,weight
+A,Impacto nas atividades-fim da UFPE,Escala qualitativa codificada,maximize,0.125
+B,Risco à segurança dos usuários,Escala qualitativa codificada,maximize,0.125
+C,Risco patrimonial,Escala qualitativa codificada,maximize,0.125
+D,Histórico de solicitações do projeto,Escala a conferir no PDF,maximize,0.125
+E,Percentual de recursos disponíveis,%,maximize,0.125
+F,Planejamento de manutenção,RPN,minimize,0.125
+G,Prazo para licitação,dias,minimize,0.125
+H,Custo estimado do ciclo de vida,R$,minimize,0.125

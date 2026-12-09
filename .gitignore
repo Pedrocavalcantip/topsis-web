@@ -1,0 +1,51 @@
+# JavaScript / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.npm/
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ambiente e ferramentas
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+coverage/
+
+
+
+
+# Referências privadas de desenvolvimento
+/v0-reference/
+/.git-backup/
+
+# Imagens originais e artefatos gerados
+/images/
+/output/
+/auditoria-final/
+/auditoria-final.zip
+
+# Instruções locais dos agentes
+AGENTS.md
+/spec/
